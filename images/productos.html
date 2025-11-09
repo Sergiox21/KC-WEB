@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - KC Productos & Servicios Industriales S.A.C.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    
+    /* Pantalla de carga */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000814;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0, 255, 255, 0.3);
+      border-top: 3px solid #00ffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    body{
+      background: #000814;
+      color: #fff;
+      overflow-x: hidden;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Fondo difuminado */
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      background: #000814 url('images/fondo-productos.jpg') no-repeat center center fixed;
+      background-size:cover;
+      filter:blur(8px) brightness(0.6);
+      z-index:-1;
+    }
+
+    /* HEADER CON MENÚ MÁS COMPACTO Y A LA DERECHA */
+    header{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 5%;
+      z-index: 1000;
+      background: rgba(0, 8, 20, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+    }
+
+    header img{
+      height: 50px;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.6));
+    }
+
+    /* CONTENEDOR DEL LOGO Y NAV */
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: flex-end;
+      flex-grow: 1;
+    }
+
+    /* NAVEGACIÓN MÁS COMPACTA Y A LA DERECHA */
+    .nav-principal {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-principal a{
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+      white-space: nowrap;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      min-width: 70px;
+      border-radius: 6px;
+    }
+
+    .nav-principal a:before{
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 6px;
+      left: 50%;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-principal a:hover{
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+      background: rgba(0,255,255,0.1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a:hover:before{
+      width: 80%;
+    }
+
+    .nav-principal a.active {
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+      background: rgba(0,255,255,0.05);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a.active:before {
+      width: 80%;
+    }
+
+    /* Contenido principal */
+    main{
+      padding: 120px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Título principal */
+    .titulo-principal{
+      font-size: 4rem;
+      color: transparent;
+      margin-bottom: 20px;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(45deg, 
+        #00ffff, #00ccff, #0099ff, #00ccff, #00ffff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: titleFlow 8s ease-in-out infinite;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    @keyframes titleFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Subtítulo */
+    .subtitulo{
+      font-size: 1.4rem;
+      color: #e8f8ff;
+      margin-bottom: 60px;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      font-weight: 300;
+      letter-spacing: 1px;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Contador de categorías */
+    .contador-categorias {
+      background: rgba(0, 255, 255, 0.05);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+    }
+
+    .contador-categorias h3 {
+      color: #00ffff;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    }
+
+    .contador-categorias p {
+      color: #e8f8ff;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    /* Contenedor de categorías */
+    .contenedor-categorias {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Categoría de productos */
+    .categoria-productos {
+      background: rgba(0, 255, 255, 0.03);
+      border: 2px solid rgba(0, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 
+        0 0 40px rgba(0, 255, 255, 0.1),
+        inset 0 0 60px rgba(0, 255, 255, 0.03);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .categoria-productos:before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, 
+        transparent, 
+        rgba(0, 255, 255, 0.05), 
+        transparent);
+      transform: rotate(45deg);
+      animation: hologramShine 10s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes hologramShine {
+      0% { transform: rotate(45deg) translateX(-100%); }
+      100% { transform: rotate(45deg) translateX(100%); }
+    }
+
+    .categoria-productos:hover {
+      border-color: rgba(0, 255, 255, 0.3);
+      box-shadow: 
+        0 0 50px rgba(0, 255, 255, 0.15),
+        inset 0 0 80px rgba(0, 255, 255, 0.05);
+    }
+
+    .categoria-productos.activa {
+      border-color: rgba(0, 255, 255, 0.5);
+      box-shadow: 
+        0 0 60px rgba(0, 255, 255, 0.2),
+        inset 0 0 80px rgba(0, 255, 255, 0.08);
+    }
+
+    /* Cabecera de categoría */
+    .cabecera-categoria {
+      background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.1), 
+        rgba(0, 200, 255, 0.05));
+      padding: 25px 30px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cabecera-categoria:hover {
+      background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.15), 
+        rgba(0, 200, 255, 0.1));
+    }
+
+    .cabecera-categoria.activa {
+      background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.2), 
+        rgba(0, 200, 255, 0.15));
+    }
+
+    .contenido-cabecera {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .icono-categoria {
+      font-size: 2.5rem;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
+    }
+
+    .info-categoria h2 {
+      color: #00ffff;
+      font-size: 1.5rem;
+      margin: 0 0 5px 0;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .info-categoria p {
+      color: #e8f8ff;
+      font-size: 0.9rem;
+      margin: 0;
+      opacity: 0.8;
+    }
+
+    .contador-productos {
+      background: rgba(0, 255, 255, 0.2);
+      color: #00ffff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: 'Orbitron', sans-serif;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+    }
+
+    .indicador-desplegable {
+      font-size: 1.2rem;
+      color: #00ffff;
+      transition: transform 0.4s ease;
+      margin-left: 20px;
+    }
+
+    .cabecera-categoria.activa .indicador-desplegable {
+      transform: rotate(180deg);
+    }
+
+    /* COLLAGE MEJORADO - SE AJUSTA A CUALQUIER IMAGEN */
+    .collage-container {
+      padding: 25px 30px;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      background: rgba(0, 255, 255, 0.02);
+      text-align: center;
+    }
+
+    .collage-titulo {
+      color: #00ffff;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    }
+
+    .collage-imagen {
+      width: 100%;
+      max-width: 800px;
+      /* ALTURA FLEXIBLE - SE AJUSTA AL CONTENIDO */
+      height: auto;
+      min-height: 200px;
+      max-height: 500px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 0 auto;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      background: rgba(0, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .collage-imagen:hover {
+      border-color: rgba(0, 255, 255, 0.6);
+      box-shadow: 0 0 35px rgba(0, 255, 255, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .collage-imagen img {
+      width: 100%;
+      height: 100%;
+      /* MANTIENE LA PROPORCIÓN ORIGINAL DE LA IMAGEN */
+      object-fit: contain;
+      transition: transform 0.5s ease;
+      /* ASEGURA QUE LA IMAGEN NO SE DEFORME */
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .collage-imagen:hover img {
+      transform: scale(1.05);
+    }
+
+    .collage-placeholder {
+      color: rgba(0, 255, 255, 0.5);
+      font-size: 1rem;
+      padding: 40px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+    }
+
+    /* Grid de productos */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 0;
+      position: relative;
+      z-index: 2;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+
+    .categoria-productos.activa .productos-grid {
+      max-height: 2000px;
+      padding: 30px;
+      animation: expandir 0.5s ease;
+    }
+
+    @keyframes expandir {
+      from { 
+        max-height: 0;
+        opacity: 0;
+      }
+      to { 
+        max-height: 2000px;
+        opacity: 1;
+      }
+    }
+
+    /* Item de producto */
+    .producto-item {
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .producto-item:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(0, 255, 255, 0.1), 
+        transparent);
+      transition: 0.6s;
+    }
+
+    .producto-item:hover {
+      background: rgba(0, 255, 255, 0.1);
+      border-color: rgba(0, 255, 255, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    }
+
+    .producto-item:hover:before {
+      left: 100%;
+    }
+
+    .producto-item h3 {
+      color: #e8f8ff;
+      font-size: 1rem;
+      margin: 0 0 10px 0;
+      font-weight: 500;
+      line-height: 1.4;
+      text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    }
+
+    .producto-item:hover h3 {
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    }
+
+    .badge-stock {
+      display: inline-block;
+      background: linear-gradient(135deg, 
+        rgba(0, 255, 150, 0.2), 
+        rgba(0, 200, 100, 0.1));
+      color: #00ff96;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Orbitron', sans-serif;
+      border: 1px solid rgba(0, 255, 150, 0.4);
+    }
+
+    .imagen-producto {
+      margin-top: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; }
+      to { opacity: 1; max-height: 150px; }
+    }
+
+    .imagen-producto img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    /* Sección CTA */
+    .cta-productos {
+      text-align: center;
+      margin-top: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-productos a {
+      display: inline-block;
+      padding: 18px 45px;
+      background: linear-gradient(135deg, 
+        transparent 0%, 
+        rgba(0, 255, 255, 0.3) 50%, 
+        transparent 100%);
+      color: #00ffff;
+      border: 3px solid;
+      border-image: linear-gradient(45deg, #00ffff, #00ccff, #0099ff) 1;
+      border-radius: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 
+        0 0 30px rgba(0,255,255,0.6),
+        inset 0 0 20px rgba(0,255,255,0.2);
+      font-size: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      z-index: 2;
+    }
+
+    .cta-productos a:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(0, 255, 255, 0.6), 
+        transparent);
+      transition: 0.6s;
+    }
+
+    .cta-productos a:hover{
+      background: rgba(0, 255, 255, 0.3);
+      color: #ffffff;
+      box-shadow: 
+        0 0 50px rgba(0,255,255,0.9),
+        inset 0 0 30px rgba(0,255,255,0.3),
+        0 0 0 3px rgba(0, 255, 255, 0.5);
+      transform: scale(1.1) translateY(-5px);
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+
+    .cta-productos a:hover:before {
+      left: 100%;
+    }
+
+    footer{
+      text-align:center;
+      padding: 35px 10px;
+      background: rgba(0, 20, 30, 0.95);
+      color: #aaffff;
+      font-size: 1rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.4);
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+      backdrop-filter: blur(15px);
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+      margin-top: 60px;
+    }
+
+    /* Responsive mejorado */
+    @media (max-width: 768px){
+      header{
+        padding: 10px 4%;
+      }
+      .nav-principal a{
+        margin: 0;
+        font-size: 0.8rem;
+      }
+      main{
+        padding: 100px 20px 60px;
+      }
+      .titulo-principal{
+        font-size: 2.8rem;
+        letter-spacing: 2px;
+      }
+      .subtitulo{
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+      }
+      .cabecera-categoria {
+        padding: 20px;
+      }
+      .contenido-cabecera {
+        gap: 15px;
+      }
+      .icono-categoria {
+        font-size: 2rem;
+      }
+      .info-categoria h2 {
+        font-size: 1.3rem;
+      }
+      .collage-imagen {
+        max-height: 400px;
+      }
+      .productos-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px !important;
+      }
+      .producto-item {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px){
+      .titulo-principal{
+        font-size: 2.2rem;
+      }
+      .cabecera-categoria {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      .contenido-cabecera {
+        width: 100%;
+      }
+      .indicador-desplegable {
+        align-self: flex-end;
+        margin-left: 0;
+      }
+      .collage-imagen {
+        max-height: 300px;
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo-container">
+        <img src="images/logo_kc.png" alt="Logo KC">
+      </div>
+      <div class="nav-container">
+        <nav class="nav-principal">
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="productos.html" class="active">Productos</a>
+          <a href="marcas.html">Marcas</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="contacto.html">Contáctanos</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="titulo-principal">CATÁLOGO DE PRODUCTOS</h1>
+    
+    <div class="subtitulo">
+      Descubre nuestra amplia gama de productos industriales de alta calidad 
+      para los sectores minero, construcción, pesquero e industria en general
+    </div>
+
+    <!-- Contador de categorías -->
+    <div class="contador-categorias">
+      <h3>🏭 ESPECIALISTAS EN PRODUCTOS INDUSTRIALES</h3>
+      <p>11 categorías especializadas • +100 productos disponibles • Stock inmediato</p>
+    </div>
+
+    <!-- Contenedor de categorías -->
+    <div class="contenedor-categorias" id="catalogo-container">
+      <!-- Las categorías se generarán dinámicamente con JavaScript -->
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-productos">
+      <a href="contacto.html">SOLICITAR COTIZACIÓN PERSONALIZADA</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 KC PRODUCTOS & SERVICIOS INDUSTRIALES S.A.C. - TODOS LOS DERECHOS RESERVADOS
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // CÓDIGO PARA MANTENER TAMAÑO DEL MENÚ
+      const navLinks = document.querySelectorAll('.nav-principal a');
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      
+      // Marcar página activa
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage) {
+          link.classList.add('active');
+        }
+        
+        // Prevenir cambios de tamaño
+        link.addEventListener('mouseenter', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+
+        link.addEventListener('click', function(e) {
+          navLinks.forEach(item => {
+            item.style.fontSize = '0.85rem';
+            item.style.fontWeight = '600';
+          });
+        });
+      });
+
+      // Efecto de escritura para el título
+      const titulo = document.querySelector('.titulo-principal');
+      const textoOriginal = titulo.textContent;
+      titulo.textContent = '';
+      
+      let i = 0;
+      function typeWriter() {
+        if (i < textoOriginal.length) {
+          titulo.textContent += textoOriginal.charAt(i);
+          i++;
+          setTimeout(typeWriter, 80);
+        }
+      }
+      
+      setTimeout(typeWriter, 300);
+
+      // Datos de categorías y productos CON COLLAGE ÚNICO
+      const categorias = [
+        {
+          id: 1,
+          titulo: 'Transportadores y Suministros',
+          descripcion: 'Componentes para sistemas de transporte',
+          icono: '🧱',
+          collage: 'images/collages/transporte_collage.jpg',
+          productos: [
+            'Estructuras metálicas',
+            'Motores y reductores',
+            'Poleas',
+            'Polines',
+            'Bastidores',
+            'Camas de impacto',
+            'Limpiadores',
+            'Parada de emergencia'
+          ]
+        },
+        {
+          id: 2,
+          titulo: 'Fajas Transportadoras',
+          descripcion: 'Sistemas completos de fajas',
+          icono: '⚙️',
+          collage: 'images/collages/fajas_collage.jpg',
+          productos: [
+            'Fajas transportadoras de caucho con lona',
+            'Fajas lisas',
+            'Fajas chevronadas',
+            'Fajas con botones',
+            'Fajas con tacos y/u olanes',
+            'Fajas transportadoras de PVC',
+            'Fajas sanitarias (FDA)',
+            'Fajas PVC verde',
+            'Fajas corrugadas',
+            'Fajas con huellas',
+            'Pegamentos para fajas transportadora',
+            'Herramientas para vulcanizado al frio de fajas',
+            'Grapas para faja',
+            'Herramientas para colocacion de grapas',
+            'Guarderas laterales y raspadores'
+          ]
+        },
+        {
+          id: 3,
+          titulo: 'Cauchos y Empaquetaduras',
+          descripcion: 'Materiales de sellado y protección',
+          icono: '🧩',
+          collage: 'images/collages/cauchos_collage.jpg',
+          productos: [
+            'Cauchos Naturales',
+            'Cauchos naturales sin lona (puro)',
+            'Caucho naturales con 01 lona',
+            'Antiabrasivos Linatex',
+            'Nitrilo',
+            'Neopreno',
+            'Fibras y baquelita',
+            'Termoplasticos',
+            'Cordones Teflón',
+            'Aislantes térmicos y acústicos',
+            'Poliuretano',
+            'Asbestos y no asbestos'
+          ]
+        },
+        {
+          id: 4,
+          titulo: 'Insumos para Chancadoras',
+          descripcion: 'Componentes para trituración',
+          icono: '🪨',
+          collage: 'images/collages/chancadoras_collage.jpg',
+          productos: [
+            'Pegamento o resina epoxica',
+            'Mallas para zarandas',
+            'Protectores o cantoneras en "u"',
+            'Resortes',
+            'Ejes'
+          ]
+        },
+        {
+          id: 5,
+          titulo: 'Transmisión',
+          descripcion: 'Sistemas de transmisión de potencia',
+          icono: '🔩',
+          collage: 'images/collages/transmision_collage.jpg',
+          productos: [
+            'Fajas o correa en "v"',
+            'Fajas especiales',
+            'Rodamientos',
+            'Chumaceras',
+            'Retenes',
+            'Poleas fierro fundido y aluminio',
+            'Cadenas de trasmision y accesorios',
+            'Piñones',
+            'Acoplamientos',
+            'Grasas industriales'
+          ]
+        },
+        {
+          id: 6,
+          titulo: 'Izajes',
+          descripcion: 'Equipos de elevación y carga',
+          icono: '🧗',
+          collage: 'images/collages/izajes_collage.jpg',
+          productos: [
+            'Eslingas de nylon',
+            'Cadenas eslabonadas',
+            'Cables de acero',
+            'Grapas para cadena',
+            'Grilletes y ganchos',
+            'Tecles',
+            'Winchas',
+            'Escaleras y accesorios',
+            'Arnes y accesorios'
+          ]
+        },
+        {
+          id: 7,
+          titulo: 'Suministros Eléctricos',
+          descripcion: 'Componentes y accesorios eléctricos',
+          icono: '⚡',
+          collage: 'images/collages/electricos_collage.jpg',
+          productos: [
+            'Cables',
+            'Tomacorrientes',
+            'Variadores',
+            'Llaves de fuerza',
+            'Luminarias',
+            'Materiales para puesta tierra y pararayos',
+            'Accesorios eléctricos en general'
+          ]
+        },
+        {
+          id: 8,
+          titulo: 'Fijación',
+          descripcion: 'Elementos de sujeción y anclaje',
+          icono: '🔧',
+          collage: 'images/collages/fijacion_collage.jpg',
+          productos: [
+            'Pernos, tuercas y arandelas',
+            'Esparragos',
+            'Tornillos',
+            'Clavos',
+            'Loctite'
+          ]
+        },
+        {
+          id: 9,
+          titulo: 'Suministros Automotriz',
+          descripcion: 'Componentes para vehículos industriales',
+          icono: '🚗',
+          collage: 'images/collages/automotriz_collage.jpg',
+          productos: [
+            'Alarmas, circulinas, bocinas',
+            'Chapas para puerta',
+            'Baterias, bornes y accesorios',
+            'Relay, porta relay',
+            'Cables, terminales y accesorios',
+            'Fusibles, minifusibles y porta fusibles',
+            'Focos, cintas led, cintas reflextivas',
+            'Limpia contactos, siliconas',
+            'Rodajes, fajas y resortes',
+            'Dispensador de combustible'
+          ]
+        },
+        {
+          id: 10,
+          titulo: 'Soldaduras y Torno',
+          descripcion: 'Equipos y materiales para soldadura',
+          icono: '🔥',
+          collage: 'images/collages/soldadura_collage.jpg',
+          productos: [
+            'Equipo de oxicorte, boquillas y tenazas',
+            'Equipo para soldar y soldaduras',
+            'Discos de corte y desbaste',
+            'Epps para soldador',
+            'Fresas carburadas y brocas',
+            'Materiales para sujecion'
+          ]
+        },
+        {
+          id: 11,
+          titulo: 'Ferretería en General',
+          descripcion: 'Herramientas y suministros diversos',
+          icono: '🧰',
+          collage: 'images/collages/ferreteria_collage.jpg',
+          productos: [
+            'Herramientas manuales',
+            'Herramientas electricas',
+            'Equipos de medicion',
+            'Fierros y alambres',
+            'Bombas, electrobombas y manometros',
+            'Mangueras industriales, acoples y accesorios',
+            'Tuberias y conexiones en pvc',
+            'Tuberias y conexiones en fierro galvanizado',
+            'Tuberias y conexiones en inoxidables',
+            'Epp´s y seguridad industrial',
+            'Pinturas, brochas, rodillos, trapo industrial y lijas',
+            'Sogas, strech film , sacos, cintas',
+            'Mallas olimpicas y mallas ratchet'
+          ]
+        }
+      ];
+
+      const contenedor = document.getElementById('catalogo-container');
+
+      // Generar categorías
+      categorias.forEach((cat, index) => {
+        const categoriaDiv = document.createElement('div');
+        categoriaDiv.className = 'categoria-productos';
+        categoriaDiv.dataset.categoria = cat.id;
+
+        const cabecera = document.createElement('div');
+        cabecera.className = 'cabecera-categoria';
+        cabecera.innerHTML = `
+          <div class="contenido-cabecera">
+            <span class="icono-categoria">${cat.icono}</span>
+            <div class="info-categoria">
+              <h2>${cat.titulo}</h2>
+              <p>${cat.descripcion}</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="contador-productos">${cat.productos.length} productos</div>
+            <span class="indicador-desplegable">▼</span>
+          </div>
+        `;
+
+        // Crear espacio para collage único
+        const collageContainer = document.createElement('div');
+        collageContainer.className = 'collage-container';
+        collageContainer.innerHTML = `
+          <h3 class="collage-titulo">Galería de Productos</h3>
+          <div class="collage-imagen">
+            <img src="${cat.collage}" alt="Collage de ${cat.titulo}" onerror="this.parentElement.innerHTML='<div class=\\'collage-placeholder\\'>Collage de ${cat.titulo} - Imagen no disponible</div>'">
+          </div>
+        `;
+
+        const productosGrid = document.createElement('div');
+        productosGrid.className = 'productos-grid';
+
+        cat.productos.forEach(producto => {
+          const productoItem = document.createElement('div');
+          productoItem.className = 'producto-item';
+          productoItem.innerHTML = `
+            <h3>${producto}</h3>
+            <div class="badge-stock">STOCK DISPONIBLE</div>
+            <div class="imagen-producto">
+              <img src="images/productos/${producto.toLowerCase().replace(/[^a-z0-9]/g, '_')}.jpg" alt="${producto}" onerror="this.style.display='none'">
+            </div>
+          `;
+
+          // Click para mostrar imagen
+          productoItem.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const imagen = this.querySelector('.imagen-producto');
+            imagen.style.display = imagen.style.display === 'block' ? 'none' : 'block';
+          });
+
+          productosGrid.appendChild(productoItem);
+        });
+
+        // Toggle categoría
+        cabecera.addEventListener('click', function() {
+          const categoria = this.parentElement;
+          const estaActiva = categoria.classList.contains('activa');
+          
+          // Cerrar todas las categorías
+          document.querySelectorAll('.categoria-productos').forEach(cat => {
+            cat.classList.remove('activa');
+          });
+          
+          // Abrir esta categoría si no estaba activa
+          if (!estaActiva) {
+            categoria.classList.add('activa');
+          }
+        });
+
+        categoriaDiv.appendChild(cabecera);
+        categoriaDiv.appendChild(collageContainer);
+        categoriaDiv.appendChild(productosGrid);
+        contenedor.appendChild(categoriaDiv);
+
+        // Animación de aparición
+        setTimeout(() => {
+          categoriaDiv.style.opacity = '0';
+          categoriaDiv.style.transform = 'translateY(30px)';
+          categoriaDiv.style.transition = 'all 0.6s ease';
+          
+          setTimeout(() => {
+            categoriaDiv.style.opacity = '1';
+            categoriaDiv.style.transform = 'translateY(0)';
+          }, 100);
+        }, index * 100);
+      });
+
+      // Abrir primera categoría por defecto
+      setTimeout(() => {
+        const primeraCategoria = document.querySelector('.categoria-productos');
+        if (primeraCategoria) {
+          primeraCategoria.classList.add('activa');
+        }
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

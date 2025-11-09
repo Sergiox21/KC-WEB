@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcas - KC Productos & Servicios Industriales S.A.C.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Precargar imágenes de fondo -->
+  <link rel="preload" href="images/fondo-inicio.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="images/fondo-nosotros.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="images/fondo-productos.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="images/fondo-servicios.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="images/fondo-marcas.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="images/fondo-contacto.jpg" as="image" fetchpriority="high">
+  
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    
+    /* Pantalla de carga */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000814;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0, 255, 255, 0.3);
+      border-top: 3px solid #00ffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    body{
+      background: #000814;
+      color: #fff;
+      overflow-x: hidden;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Fondo difuminado MEJORADO - Con respaldo sólido */
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      background: 
+        /* Color sólido de respaldo primero */
+        #000814 
+        /* Imagen después */
+        url('images/fondo-marcas.jpg') no-repeat center center fixed;
+      background-size:cover;
+      filter:blur(8px) brightness(0.6);
+      z-index:-1;
+      
+      /* Asegurar que el color sólido se muestre inmediatamente */
+      background-color: #000814;
+    }
+
+    /* Fondo de respaldo adicional */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000814;
+      z-index: -2;
+    }
+
+    /* HEADER CON MENÚ RESPONSIVE */
+    header{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 5%;
+      z-index: 1000;
+      background: rgba(0, 8, 20, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+    }
+
+    header img{
+      height: 50px;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.6));
+    }
+
+    /* CONTENEDOR DEL LOGO Y NAV */
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: flex-end;
+      flex-grow: 1;
+    }
+
+    /* NAVEGACIÓN DESKTOP */
+    .nav-principal {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-principal a{
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+      white-space: nowrap;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      min-width: 70px;
+      border-radius: 6px;
+    }
+
+    .nav-principal a:before{
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 6px;
+      left: 50%;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-principal a:hover{
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+      background: rgba(0,255,255,0.1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a:hover:before{
+      width: 80%;
+    }
+
+    .nav-principal a.active {
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+      background: rgba(0,255,255,0.05);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a.active:before {
+      width: 80%;
+    }
+
+    /* MENÚ HAMBURGUESA PARA MÓVIL */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: #00ffff;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Contenido principal - CENTRADO */
+    main{
+      padding: 120px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Título principal OPTIMIZADO */
+    .titulo-principal{
+      font-size: 3.5rem;
+      color: transparent;
+      margin-bottom: 20px;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(45deg, 
+        #00ffff, #00ccff, #0099ff, #00ccff, #00ffff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: titleFlow 10s ease-in-out infinite;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    @keyframes titleFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Subtítulo */
+    .subtitulo{
+      font-size: 1.3rem;
+      color: #e8f8ff;
+      margin-bottom: 60px;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+      font-weight: 300;
+      letter-spacing: 1px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* Contenedor de marcas */
+    .contenedor-marcas {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+    }
+
+    /* Grid de marcas PERFECTO para 10 elementos */
+    .marcas-grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      width: 100%;
+      max-width: 900px;
+      justify-items: center;
+    }
+
+    /* Para la última fila con 4 elementos */
+    .marca-item.doble-ancho {
+      grid-column: span 2;
+      max-width: 300px;
+    }
+
+    /* Tarjeta de marca OPTIMIZADA - SIN NOMBRE */
+    .marca-item{
+      background: rgba(0, 255, 255, 0.03);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 40px 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.05),
+        inset 0 0 30px rgba(0, 255, 255, 0.02);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .marca-item:before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, 
+        transparent, 
+        rgba(0, 255, 255, 0.03), 
+        transparent);
+      transform: rotate(45deg);
+      animation: hologramShine 8s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes hologramShine {
+      0% { transform: rotate(45deg) translateX(-100%); }
+      100% { transform: rotate(45deg) translateX(100%); }
+    }
+
+    .marca-item:hover{
+      transform: translateY(-5px);
+      box-shadow: 
+        0 0 30px rgba(0, 255, 255, 0.15),
+        inset 0 0 40px rgba(0, 255, 255, 0.05);
+      border-color: rgba(0, 255, 255, 0.3);
+    }
+
+    .marca-item img{
+      width: 100%;
+      max-width: 120px;
+      height: auto;
+      filter: 
+        grayscale(0.3) 
+        brightness(0.9)
+        drop-shadow(0 0 8px rgba(0, 255, 255, 0.2));
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .marca-item:hover img{
+      filter: 
+        grayscale(0) 
+        brightness(1.05)
+        drop-shadow(0 0 12px rgba(0, 255, 255, 0.4));
+      transform: scale(1.05);
+    }
+
+    /* Sección de aliados estratégicos OPTIMIZADA */
+    .seccion-aliados {
+      background: rgba(0, 255, 255, 0.03);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.1),
+        inset 0 0 40px rgba(0, 255, 255, 0.03);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .seccion-aliados h2 {
+      color: #00ffff;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .seccion-aliados p {
+      color: #e8f8ff;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Divisor elegante */
+    .divisor-elegante {
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        #00ffff, 
+        #00ccff, 
+        #00ffff, 
+        transparent);
+      margin: 40px 0;
+      width: 60%;
+      max-width: 400px;
+      border-radius: 1px;
+    }
+
+    footer{
+      text-align:center;
+      padding: 30px 10px;
+      background: rgba(0, 20, 30, 0.95);
+      color: #aaffff;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.3);
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+      margin-top: 60px;
+    }
+
+    /* MEDIA QUERIES PARA RESPONSIVIDAD */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .titulo-principal {
+        font-size: 3rem;
+      }
+      
+      .subtitulo {
+        font-size: 1.2rem;
+      }
+      
+      .marcas-grid {
+        gap: 25px;
+      }
+      
+      .marca-item {
+        max-width: 200px;
+        min-height: 160px;
+        padding: 35px 15px;
+      }
+      
+      .marca-item.doble-ancho {
+        max-width: 280px;
+      }
+    }
+
+    /* Tablet pequeña / Móvil grande */
+    @media (max-width: 900px) {
+      header {
+        padding: 10px 4%;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .nav-principal {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: rgba(0, 8, 20, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 80px;
+        transition: right 0.4s ease;
+        border-left: 1px solid rgba(0, 255, 255, 0.3);
+        box-shadow: -5px 0 30px rgba(0, 255, 255, 0.2);
+      }
+      
+      .nav-principal.active {
+        right: 0;
+      }
+      
+      .nav-principal a {
+        width: 80%;
+        margin: 10px 0;
+        height: 45px;
+        font-size: 1rem;
+        justify-content: center;
+      }
+      
+      .marcas-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      
+      .marca-item {
+        max-width: 180px;
+        min-height: 150px;
+      }
+      
+      .marca-item.doble-ancho {
+        max-width: 250px;
+      }
+    }
+
+    /* Tablet pequeña */
+    @media (max-width: 768px){
+      main{
+        padding: 100px 20px 60px;
+      }
+      .titulo-principal{
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+      .subtitulo{
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+      }
+      .marcas-grid{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .marca-item{
+        padding: 30px 15px;
+        min-height: 160px;
+        max-width: 200px;
+      }
+      .marca-item.doble-ancho {
+        grid-column: span 1;
+        max-width: 200px;
+      }
+      .marca-item img{
+        max-width: 100px;
+      }
+      .seccion-aliados{
+        padding: 30px 20px;
+      }
+      .seccion-aliados h2{
+        font-size: 1.6rem;
+      }
+      .seccion-aliados p{
+        font-size: 1rem;
+      }
+    }
+
+    /* Móvil */
+    @media (max-width: 600px){
+      .marcas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+      
+      .marca-item {
+        max-width: 170px;
+        min-height: 150px;
+        padding: 25px 15px;
+      }
+      
+      .marca-item.doble-ancho {
+        max-width: 170px;
+      }
+    }
+
+    /* Móvil pequeño */
+    @media (max-width: 480px){
+      .titulo-principal{
+        font-size: 2rem;
+      }
+      .marcas-grid{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .marca-item{
+        padding: 25px 12px;
+        min-height: 140px;
+        max-width: 160px;
+      }
+      .marca-item.doble-ancho {
+        max-width: 160px;
+      }
+      .marca-item img{
+        max-width: 90px;
+      }
+    }
+
+    /* Pantallas muy pequeñas */
+    @media (max-width: 380px){
+      .marcas-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      
+      .marca-item {
+        max-width: 250px;
+        min-height: 140px;
+        padding: 25px 15px;
+      }
+      
+      .marca-item.doble-ancho {
+        max-width: 250px;
+      }
+      
+      .marca-item img {
+        max-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo-container">
+        <img src="images/logo_kc.png" alt="Logo KC">
+      </div>
+      <div class="nav-container">
+        <button class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="nav-principal" id="navPrincipal">
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="productos.html">Productos</a>
+          <a href="marcas.html" class="active">Marcas</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="contacto.html">Contáctanos</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="titulo-principal">MARCAS</h1>
+    
+    <div class="subtitulo">
+      Trabajamos con las mejores marcas del mercado para garantizar 
+      calidad y confiabilidad en todos nuestros productos
+    </div>
+
+    <div class="contenedor-marcas">
+      <!-- Grid de marcas PERFECTAMENTE ALINEADO - SOLO LOGOS -->
+      <div class="marcas-grid">
+        <!-- Fila 1 -->
+        <div class="marca-item">
+          <img src="images/marcas/semperit.png" alt="SEMPERIT">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/flexco.png" alt="FLEXCO">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/optibelt.png" alt="OPTIBELT">
+        </div>
+        
+        <!-- Fila 2 -->
+        <div class="marca-item">
+          <img src="images/marcas/rema.png" alt="REMA TIP TOP">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/schneider.png" alt="Schneider Electric">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/redbac.png" alt="Redbac Backing">
+        </div>
+        
+        <!-- Fila 3 -->
+        <div class="marca-item">
+          <img src="images/marcas/dewalt.png" alt="DeWalt">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/ntn.png" alt="NTN">
+        </div>
+        <div class="marca-item">
+          <img src="images/marcas/skf.png" alt="SKF">
+        </div>
+        
+        <!-- Fila 4 - Última marca -->
+        <div class="marca-item">
+          <img src="images/marcas/indeco.png" alt="INDECO">
+        </div>
+      </div>
+
+      <div class="divisor-elegante"></div>
+
+      <!-- Sección de aliados estratégicos -->
+      <div class="seccion-aliados">
+        <h2>ALIADOS ESTRATÉGICOS</h2>
+        <p>
+          Nuestra red de marcas asociadas nos permite ofrecer soluciones integrales 
+          y productos de primera calidad, respaldados por los mejores fabricantes 
+          a nivel mundial en el sector industrial.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 KC PRODUCTOS & SERVICIOS INDUSTRIALES S.A.C. - TODOS LOS DERECHOS RESERVADOS
+  </footer>
+
+  <script>
+    // Manejar la carga de la página - VERSIÓN MEJORADA
+    window.addEventListener('load', function() {
+      const loadingScreen = document.getElementById('loadingScreen');
+      if (loadingScreen) {
+        // Esperar a que todas las imágenes estén cargadas
+        Promise.all(
+          Array.from(document.images).map(img => {
+            if (img.complete) return Promise.resolve();
+            return new Promise(resolve => {
+              img.addEventListener('load', resolve);
+              img.addEventListener('error', resolve);
+            });
+          })
+        ).then(() => {
+          setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            setTimeout(() => {
+              loadingScreen.style.display = 'none';
+            }, 500);
+          }, 500);
+        });
+      }
+    });
+
+    // Función MEJORADA para navegar con pantalla de carga
+    function navegarConLoading(url) {
+      let loadingScreen = document.getElementById('loadingScreen');
+      if (!loadingScreen) {
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'loading-screen';
+        loadingDiv.id = 'loadingScreen';
+        loadingDiv.innerHTML = '<div class="loader"></div>';
+        document.body.appendChild(loadingDiv);
+        loadingScreen = loadingDiv;
+      }
+      
+      // Mostrar inmediatamente
+      loadingScreen.style.display = 'flex';
+      loadingScreen.classList.remove('hidden');
+      
+      // Forzar reflow
+      void loadingScreen.offsetWidth;
+      
+      setTimeout(() => {
+        window.location.href = url;
+      }, 300); // Aumentar ligeramente el tiempo
+    }
+
+    // Precarga inteligente de fondos para navegación futura
+    document.addEventListener('DOMContentLoaded', function() {
+      const fondos = [
+        'images/fondo-inicio.jpg',
+        'images/fondo-nosotros.jpg', 
+        'images/fondo-productos.jpg',
+        'images/fondo-servicios.jpg',
+        'images/fondo-marcas.jpg',
+        'images/fondo-contacto.jpg'
+      ];
+      
+      // Precargar todas las imágenes de fondo
+      fondos.forEach(fondo => {
+        const img = new Image();
+        img.src = fondo;
+      });
+
+      // CÓDIGO PARA MANTENER TAMAÑO DEL MENÚ
+      const navLinks = document.querySelectorAll('.nav-principal a');
+      const menuToggle = document.getElementById('menuToggle');
+      const navPrincipal = document.getElementById('navPrincipal');
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      
+      // Toggle del menú móvil
+      menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navPrincipal.classList.toggle('active');
+      });
+      
+      // Cerrar menú al hacer clic en un enlace
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          menuToggle.classList.remove('active');
+          navPrincipal.classList.remove('active');
+        });
+      });
+      
+      // Cerrar menú al hacer clic fuera de él
+      document.addEventListener('click', function(e) {
+        if (!navPrincipal.contains(e.target) && !menuToggle.contains(e.target)) {
+          menuToggle.classList.remove('active');
+          navPrincipal.classList.remove('active');
+        }
+      });
+      
+      // Marcar página activa
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage) {
+          link.classList.add('active');
+        }
+        
+        // Prevenir cambios de tamaño
+        link.addEventListener('mouseenter', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+
+        link.addEventListener('click', function(e) {
+          navLinks.forEach(item => {
+            item.style.fontSize = '0.85rem';
+            item.style.fontWeight = '600';
+          });
+        });
+      });
+
+      // Efecto de aparición escalonada para las marcas
+      const marcas = document.querySelectorAll('.marca-item');
+      
+      marcas.forEach((marca, index) => {
+        marca.style.opacity = '0';
+        marca.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          marca.style.transition = 'all 0.5s ease';
+          marca.style.opacity = '1';
+          marca.style.transform = 'translateY(0)';
+        }, 200 + (index * 80));
+      });
+
+      // Efecto de escritura para el título
+      const titulo = document.querySelector('.titulo-principal');
+      const textoOriginal = titulo.textContent;
+      titulo.textContent = '';
+      
+      let i = 0;
+      function typeWriter() {
+        if (i < textoOriginal.length) {
+          titulo.textContent += textoOriginal.charAt(i);
+          i++;
+          setTimeout(typeWriter, 80);
+        }
+      }
+      
+      setTimeout(typeWriter, 300);
+    });
+  </script>
+</body>
+</html>

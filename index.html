@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KC Productos & Servicios Industriales S.A.C.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Precargar imágenes de fondo -->
+  <link rel="preload" href="images/fondo-inicio.jpg" as="image">
+  <link rel="preload" href="images/fondo-nosotros.jpg" as="image">
+  <link rel="preload" href="images/fondo-productos.jpg" as="image">
+  <link rel="preload" href="images/fondo-servicios.jpg" as="image">
+  <link rel="preload" href="images/fondo-marcas.jpg" as="image">
+  <link rel="preload" href="images/fondo-contacto.jpg" as="image">
+  
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    
+    /* Pantalla de carga */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000814;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0, 255, 255, 0.3);
+      border-top: 3px solid #00ffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      background: #000814 url('images/fondo-inicio.jpg') no-repeat center center fixed;
+      background-size:cover;
+      filter:blur(8px) brightness(0.6);
+      z-index:-1;
+    }
+    
+    body{
+      color:#aeefff;
+      overflow-x: hidden;
+      font-family:'Rajdhani',sans-serif;
+      min-height: 100vh;
+      background: #000814;
+    }
+
+    /* HEADER CON MENÚ RESPONSIVE */
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 5%;
+      z-index:1000;
+      background:rgba(0,8,20,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(0,255,255,0.4);
+      box-shadow:0 4px 20px rgba(0,255,255,0.2);
+    }
+    
+    header img{
+      height:50px;
+      filter:drop-shadow(0 0 10px rgba(0,255,255,0.6));
+      cursor:pointer;
+    }
+
+    /* CONTENEDOR DEL LOGO Y NAV */
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: flex-end;
+      flex-grow: 1;
+    }
+
+    /* NAVEGACIÓN DESKTOP */
+    .nav-principal {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-principal a{
+      color: #aeefff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+      white-space: nowrap;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      min-width: 70px;
+      border-radius: 6px;
+    }
+
+    .nav-principal a:before{
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 6px;
+      left: 50%;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-principal a:hover{
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0,255,255,0.8);
+      background: rgba(0,255,255,0.1);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a:hover:before{
+      width: 80%;
+    }
+
+    .nav-principal a.active {
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0,255,255,0.8);
+      background: rgba(0,255,255,0.05);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-principal a.active:before {
+      width: 80%;
+    }
+
+    /* MENÚ HAMBURGUESA PARA MÓVIL */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: #00ffff;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .contenido-principal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 80px 20px 60px;
+      text-align: center;
+    }
+
+    .tarjeta-holograma{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity: 0;
+      width: 90%;
+      max-width: 1000px;
+      padding: 60px 30px;
+      text-align: center;
+      border: 2px solid rgba(0,200,255,0.4);
+      border-radius: 25px;
+      background: rgba(0,20,40,0.7);
+      box-shadow: 0 0 80px rgba(0,255,255,0.3), inset 0 0 100px rgba(0,255,255,0.15);
+      backdrop-filter: blur(25px);
+      transition: all 1.2s ease;
+      pointer-events: none;
+    }
+    
+    .tarjeta-holograma.visible{
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    .tarjeta-holograma h2{
+      font-size: 3.8rem;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(45deg,#00baff,#00f0ff,#00bfff,#00f0ff,#00baff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleFlow 10s ease-in-out infinite;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    @keyframes titleFlow{
+      0%,100%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+    }
+    
+    .tarjeta-holograma h3{
+      color: #aeefff;
+      font-size: 1.8rem;
+      text-shadow: 0 0 15px rgba(0,255,255,0.9);
+      margin: 15px 0;
+    }
+    
+    .tarjeta-holograma p{
+      color: #bdf9ff;
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    .btn-explorar{
+      display: inline-block;
+      padding: 15px 40px;
+      border: 3px solid;
+      border-image: linear-gradient(45deg,#00baff,#00e0ff,#00bfff) 1;
+      color: #aeefff;
+      text-transform: uppercase;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 20px;
+      text-decoration: none;
+      box-shadow: 0 0 25px rgba(0,200,255,0.6);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      font-size: 1.3rem;
+      cursor: pointer;
+      background: rgba(0,100,150,0.2);
+    }
+    
+    .btn-explorar:hover{
+      color: #fff;
+      background: linear-gradient(135deg,#0099cc,#00ffff);
+      box-shadow: 0 0 70px rgba(0,255,255,0.9);
+      transform: scale(1.05);
+    }
+
+    .indicadores{
+      position: fixed;
+      bottom: 40px;
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+    
+    .indicador{
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0,200,255,0.4);
+      border: 2px solid #00ffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .indicador.activo{
+      background: #00ffff;
+      box-shadow: 0 0 10px #00ffff;
+      transform: scale(1.2);
+    }
+
+    /* MEDIA QUERIES PARA RESPONSIVIDAD */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .tarjeta-holograma {
+        padding: 50px 25px;
+      }
+      
+      .tarjeta-holograma h2 {
+        font-size: 3rem;
+      }
+      
+      .tarjeta-holograma h3 {
+        font-size: 1.5rem;
+      }
+      
+      .tarjeta-holograma p {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Tablet pequeña / Móvil grande */
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 4%;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .nav-principal {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: rgba(0, 8, 20, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 80px;
+        transition: right 0.4s ease;
+        border-left: 1px solid rgba(0, 255, 255, 0.3);
+        box-shadow: -5px 0 30px rgba(0, 255, 255, 0.2);
+      }
+      
+      .nav-principal.active {
+        right: 0;
+      }
+      
+      .nav-principal a {
+        width: 80%;
+        margin: 10px 0;
+        height: 45px;
+        font-size: 1rem;
+        justify-content: center;
+      }
+      
+      .contenido-principal {
+        padding: 100px 15px 60px;
+      }
+      
+      .tarjeta-holograma {
+        padding: 40px 20px;
+      }
+      
+      .tarjeta-holograma h2 {
+        font-size: 2.2rem;
+      }
+      
+      .tarjeta-holograma h3 {
+        font-size: 1.3rem;
+      }
+      
+      .tarjeta-holograma p {
+        font-size: 1rem;
+      }
+      
+      .btn-explorar {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Móvil */
+    @media (max-width: 480px) {
+      header img {
+        height: 40px;
+      }
+      
+      .contenido-principal {
+        padding: 90px 10px 50px;
+      }
+      
+      .tarjeta-holograma {
+        padding: 30px 15px;
+        width: 95%;
+      }
+      
+      .tarjeta-holograma h2 {
+        font-size: 1.8rem;
+      }
+      
+      .tarjeta-holograma h3 {
+        font-size: 1.1rem;
+      }
+      
+      .tarjeta-holograma p {
+        font-size: 0.9rem;
+      }
+      
+      .btn-explorar {
+        padding: 10px 25px;
+        font-size: 1rem;
+      }
+      
+      .indicadores {
+        bottom: 20px;
+      }
+      
+      .indicador {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    /* Pantallas muy pequeñas */
+    @media (max-width: 360px) {
+      .tarjeta-holograma h2 {
+        font-size: 1.5rem;
+      }
+      
+      .tarjeta-holograma h3 {
+        font-size: 1rem;
+      }
+      
+      .tarjeta-holograma p {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo-container" onclick="navegarConLoading('index.html')">
+        <img src="images/logo.png" alt="Logo KC">
+      </div>
+      <div class="nav-container">
+        <button class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="nav-principal" id="navPrincipal">
+          <a href="index.html" class="active">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="productos.html">Productos</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="marcas.html">Marcas</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="contenido-principal">
+    <div class="tarjeta-holograma visible" id="card1">
+      <h2>Productos industriales de alta calidad</h2>
+      <h3>Para la minería, construcción, pesquería e industria en general</h3>
+      <p>Suministros confiables para transportadoras, chancadoras, zarandas y más.</p>
+      <button class="btn-explorar" onclick="navegarConLoading('productos.html')">Explorar productos</button>
+    </div>
+
+    <div class="tarjeta-holograma" id="card2">
+      <h2>Suministros Especializados</h2>
+      <h3>Para Transportadores, Chancadoras y Zarandas</h3>
+      <p>STOCK INMEDIATO<br>Amplia gama de productos en las mejores marcas del mercado.</p>
+      <button class="btn-explorar" onclick="navegarConLoading('marcas.html')">Ver Catálogo</button>
+    </div>
+
+    <div class="tarjeta-holograma" id="card3">
+      <h2>Servicios Industriales</h2>
+      <h3>Empalmes, Revestidos y Fabricaciones</h3>
+      <p>Rapidez en la ejecución</p>
+      <button class="btn-explorar" onclick="navegarConLoading('servicios.html')">Conocer servicios</button>
+    </div>
+
+    <div class="indicadores">
+      <div class="indicador activo" data-index="0"></div>
+      <div class="indicador" data-index="1"></div>
+      <div class="indicador" data-index="2"></div>
+    </div>
+  </div>
+
+  <script>
+    // Manejar la carga de la página
+    window.addEventListener('load', function() {
+      const loadingScreen = document.getElementById('loadingScreen');
+      setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+        setTimeout(() => {
+          loadingScreen.remove();
+        }, 500);
+      }, 500);
+    });
+
+    // Función para navegar con pantalla de carga
+    function navegarConLoading(url) {
+      let loadingScreen = document.getElementById('loadingScreen');
+      if (!loadingScreen) {
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'loading-screen';
+        loadingDiv.id = 'loadingScreen';
+        loadingDiv.innerHTML = '<div class="loader"></div>';
+        document.body.appendChild(loadingDiv);
+        loadingScreen = loadingDiv;
+      }
+      loadingScreen.classList.remove('hidden');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 100);
+    }
+
+    // Prevenir clics rápidos entre páginas
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-principal a');
+      const menuToggle = document.getElementById('menuToggle');
+      const navPrincipal = document.getElementById('navPrincipal');
+      
+      // Toggle del menú móvil
+      menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navPrincipal.classList.toggle('active');
+      });
+      
+      // Cerrar menú al hacer clic en un enlace
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          menuToggle.classList.remove('active');
+          navPrincipal.classList.remove('active');
+        });
+      });
+      
+      // Cerrar menú al hacer clic fuera de él
+      document.addEventListener('click', function(e) {
+        if (!navPrincipal.contains(e.target) && !menuToggle.contains(e.target)) {
+          menuToggle.classList.remove('active');
+          navPrincipal.classList.remove('active');
+        }
+      });
+
+      // CÓDIGO PARA MANTENER TAMAÑO DEL MENÚ
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
+        if (linkPage === currentPage) {
+          link.classList.add('active');
+        }
+        
+        link.addEventListener('mouseenter', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+          this.style.fontSize = '0.85rem';
+          this.style.fontWeight = '600';
+        });
+
+        link.addEventListener('click', function(e) {
+          navLinks.forEach(item => {
+            item.style.fontSize = '0.85rem';
+            item.style.fontWeight = '600';
+          });
+        });
+      });
+    });
+
+    const cards = [document.getElementById('card1'), document.getElementById('card2'), document.getElementById('card3')];
+    const indicadores = document.querySelectorAll('.indicador');
+    let current = 0;
+    let interval;
+
+    function showCard(index){
+      cards.forEach(c => c.classList.remove('visible'));
+      indicadores.forEach(i => i.classList.remove('activo'));
+      cards[index].classList.add('visible');
+      indicadores[index].classList.add('activo');
+      current = index;
+    }
+
+    function autoSlide(){
+      interval = setInterval(() => {
+        let next = (current + 1) % cards.length;
+        showCard(next);
+      }, 4000);
+    }
+
+    indicadores.forEach(ind => {
+      ind.addEventListener('click', () => {
+        clearInterval(interval);
+        showCard(parseInt(ind.dataset.index));
+        autoSlide();
+      });
+    });
+
+    showCard(0);
+    autoSlide();
+  </script>
+</body>
+</html>
